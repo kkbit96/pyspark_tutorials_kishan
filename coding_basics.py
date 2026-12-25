@@ -146,5 +146,33 @@ def maxSum(nums):
         global_sum = max(global_sum, current_sum)
     return global_sum
 
-
+def printPascalTriangle(n):
+    """
+    Prints Pascal's Triangle for n rows.
+    Time Complexity: O(n^2)
+    Space Complexity: O(1) additional space (excluding the output structure)
+    
+    Example for n=5:
+    1 
+    1 1 
+    1 2 1 
+    1 3 3 1 
+    1 4 6 4 1 
+    """
+    
+    for i in range(n):
+        # Each row starts with 1
+        coefficient = 1
+        print(" " * (n - i), end="")  # For formatting (optional)
+        
+        for j in range(i + 1):
+            # Print the current coefficient
+            print(coefficient, end=" ")
+            
+            # Calculate the next coefficient using the formula: C(n, k) = C(n, k-1) * (n - k + 1) / k
+            # Here, 'i' is 'n' and 'j' is 'k-1'
+            coefficient = coefficient * (i - j) // (j + 1)
+        
+        # Move to the next line for the next row
+        print()
 
