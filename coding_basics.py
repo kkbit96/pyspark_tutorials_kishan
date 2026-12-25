@@ -139,10 +139,12 @@ def twoSum(nums, target):
             return [seen[complement], i]
         seen[num] = i
 
+def maxSum(nums):
+    current_sum = global_sum = nums[0]
+    for num in nums[1:]:
+        current_sum = max(num, current_sum + num)
+        global_sum = max(global_sum, current_sum)
+    return global_sum
 
-if __name__ == "__main__":
-    test_arr = [2, 4, 7, 9, 2, 4]
-    print("Array:", test_arr)
-    print("Unique elements (hashmap method):", find_two_unique_hashmap(test_arr))
-    print("Unique elements (XOR method):", find_two_unique_xor(test_arr))
+
 
